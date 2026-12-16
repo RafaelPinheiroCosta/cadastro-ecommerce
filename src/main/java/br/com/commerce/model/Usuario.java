@@ -23,7 +23,7 @@ public class Usuario {
     @Column(nullable = false, unique = true, length = 150)
     private String email;
     @Enumerated(EnumType.STRING)
-    @Column(nullable = false, length = 20)
+    @Column(nullable = false, length = 20, columnDefinition = "VARCHAR(20)")
     private Perfil perfil;
 
     protected Usuario() {
