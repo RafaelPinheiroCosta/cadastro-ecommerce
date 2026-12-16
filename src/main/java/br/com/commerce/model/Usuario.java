@@ -24,7 +24,9 @@ public class Usuario {
     }
 
     public void alterarDados(String nome, String email, Perfil perfil) {
+
         String nomeNormalizado = nome == null ? "" : nome.strip();
+
         String emailNormalizado = email == null
                 ? "" : email.strip().toLowerCase(Locale.ROOT);
 
@@ -39,16 +41,15 @@ public class Usuario {
 
     private void validarNome(String nome) {
         if (nome.length() < 3 || nome.length() > 100) {
-            throw new CampoInvalidoException(
-                    "nome", "Nome deve ter entre 3 e 100 caracteres.");
+            throw new CampoInvalidoException("nome", "Nome deve ter entre 3 e 100 caracteres.");
         }
     }
 
     private void validarEmail(String email) {
         if (email.length() > 150
-                || !email.matches("[^\\s@]+@[^\\s@]+\\.[^\\s@]+")) {
-            throw new CampoInvalidoException(
-                    "email", "E-mail inválido (máx. 150 caracteres).");
+                || !email.matches("[^\\s@]+@[^\\s@]+\\.[^\\s@]+")
+        ) {
+            throw new CampoInvalidoException("email", "E-mail inválido (máx. 150 caracteres).");
         }
     }
 

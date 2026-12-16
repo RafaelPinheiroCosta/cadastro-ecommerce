@@ -14,7 +14,9 @@ public class Main {
 
     public static void main(String[] args) {
         try {
+
             DatabaseConfig database = DatabaseConfig.carregar();
+
             UsuarioRepository repository = new JdbcUsuarioRepository(database);
 
             SwingUtilities.invokeLater(() -> {

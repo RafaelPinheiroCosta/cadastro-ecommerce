@@ -49,7 +49,7 @@ public class MainFrame extends JFrame {
     private Long idEdicao;
 
     public MainFrame(UsuarioRepository repository) {
-        super("Commerce | Identity");
+        super("Gestão de usuários");
         this.repository = repository;
 
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
@@ -78,15 +78,12 @@ public class MainFrame extends JFrame {
         painel.setBackground(AZUL);
         painel.setBorder(new EmptyBorder(17, 24, 17, 24));
 
-        JLabel titulo = new JLabel("COMMERCE  /  Identity");
+        JLabel titulo = new JLabel("Gestão de usuários");
         titulo.setForeground(Color.WHITE);
         titulo.setFont(titulo.getFont().deriveFont(Font.BOLD, 23f));
 
-        JLabel subtitulo = new JLabel("Gestão de usuários");
-        subtitulo.setForeground(new Color(205, 219, 235));
 
         painel.add(titulo, BorderLayout.NORTH);
-        painel.add(subtitulo, BorderLayout.SOUTH);
         return painel;
     }
 

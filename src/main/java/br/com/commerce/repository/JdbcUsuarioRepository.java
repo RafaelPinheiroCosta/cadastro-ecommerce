@@ -5,11 +5,8 @@ import br.com.commerce.exception.EmailDuplicadoException;
 import br.com.commerce.exception.PersistenciaException;
 import br.com.commerce.model.Perfil;
 import br.com.commerce.model.Usuario;
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
-import java.sql.Statement;
+
+import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -36,7 +33,10 @@ public class JdbcUsuarioRepository implements UsuarioRepository {
 
         try (Connection conn = database.conectar();
              PreparedStatement stmt = conn.prepareStatement(
-                     sql, Statement.RETURN_GENERATED_KEYS)) {
+                     sql,
+                     Statement.RETURN_GENERATED_KEYS
+             )
+        ) {
 
             preencherParametros(stmt, usuario);
             stmt.executeUpdate();
@@ -57,7 +57,9 @@ public class JdbcUsuarioRepository implements UsuarioRepository {
 
     @Override
     public List<Usuario> listarTodos() throws PersistenciaException {
+
         String sql = "SELECT id, nome, email, perfil FROM usuarios ORDER BY id";
+
         List<Usuario> usuarios = new ArrayList<>();
 
         try (Connection conn = database.conectar();
