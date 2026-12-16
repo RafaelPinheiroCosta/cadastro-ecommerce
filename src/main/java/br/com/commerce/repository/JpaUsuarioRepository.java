@@ -19,6 +19,7 @@ public class JpaUsuarioRepository implements UsuarioRepository {
 
     @Override
     public long salvar(Usuario usuario) throws PersistenciaException {
+
         if (usuario.getId() != null) {
             throw new PersistenciaException("Usuário já possui ID.");
         }
@@ -26,6 +27,7 @@ public class JpaUsuarioRepository implements UsuarioRepository {
         verificarEmailDuplicado(usuario);
 
         try (EntityManager em = factory.createEntityManager()) {
+
             EntityTransaction transacao = em.getTransaction();
 
             try {

@@ -9,12 +9,11 @@ import java.io.InputStream;
 import java.util.Properties;
 
 public class JpaConfig {
-
     public static EntityManagerFactory criarFactory() throws PersistenciaException {
+
         Properties propriedades = new Properties();
 
-        try (InputStream arquivo = JpaConfig.class
-                .getResourceAsStream("/application.properties")) {
+        try (InputStream arquivo = JpaConfig.class.getResourceAsStream("/application.properties")) {
 
             if (arquivo == null) {
                 throw new PersistenciaException("application.properties não encontrado.");
