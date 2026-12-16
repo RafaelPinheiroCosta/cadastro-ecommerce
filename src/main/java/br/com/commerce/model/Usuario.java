@@ -1,14 +1,34 @@
 package br.com.commerce.model;
 
 import br.com.commerce.exception.CampoInvalidoException;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
 import java.util.Locale;
 
+@Entity
+@Table(name = "usuarios")
 public class Usuario {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+    @Column(nullable = false, length = 100)
     private String nome;
+    @Column(nullable = false, unique = true, length = 150)
     private String email;
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 20)
     private Perfil perfil;
+
+    protected Usuario() {
+        // Construtor exigido pela JPA.
+    }
 
     public Usuario(String nome, String email, Perfil perfil) {
         this(null, nome, email, perfil);
