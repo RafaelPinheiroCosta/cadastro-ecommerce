@@ -20,6 +20,7 @@ public class JdbcUsuarioRepository implements UsuarioRepository {
 
     @Override
     public long salvar(Usuario usuario) throws PersistenciaException {
+
         if (usuario.getId() != null) {
             throw new PersistenciaException("Usuário já possui ID.");
         }
@@ -31,14 +32,15 @@ public class JdbcUsuarioRepository implements UsuarioRepository {
                 VALUES (?, ?, ?)
                 """;
 
-        try (Connection conn = database.conectar();
-             PreparedStatement stmt = conn.prepareStatement(
-                     sql,
-                     Statement.RETURN_GENERATED_KEYS
-             )
+        try (
+                Connection conn = database.conectar();
+                PreparedStatement stmt = conn.prepareStatement(sql,Statement.RETURN_GENERATED_KEYS)
         ) {
 
-            preencherParametros(stmt, usuario);
+            stmt.setString(1, usuario.getNome());
+            stmt.setString(2, usuario.getEmail());
+            stmt.setString(3, usuario.getPerfil().name());
+
             stmt.executeUpdate();
 
             try (ResultSet rs = stmt.getGeneratedKeys()) {
@@ -96,15 +98,7 @@ public class JdbcUsuarioRepository implements UsuarioRepository {
         throw new PersistenciaException("Desafio: implemente a exclusão do usuário.");
     }
 
-    private void preencherParametros(PreparedStatement stmt, Usuario usuario)
-            throws SQLException {
-
-        stmt.setString(1, usuario.getNome());
-        stmt.setString(2, usuario.getEmail());
-        stmt.setString(3, usuario.getPerfil().name());
-    }
-
-    private void verificarEmailDuplicado(Usuario usuario)
+     private void verificarEmailDuplicado(Usuario usuario)
             throws PersistenciaException {
 
         for (Usuario cadastrado : listarTodos()) {
